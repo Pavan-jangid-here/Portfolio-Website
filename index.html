@@ -1,1157 +1,368 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pavan Jangid — Data Scientist, ML Engineer &amp; Applied AI</title>
-  <meta name="description" content="Portfolio of Pavan Jangid — Data Scientist with 4+ years across thermal power generation, Azure Databricks, Delta Lake, MLflow, industrial machine learning, and RAG applications." />
-  <meta property="og:title" content="Pavan Jangid — From Thermal Power to Neural Power" />
-  <meta property="og:description" content="Data Scientist &amp; Applied AI Engineer building operational ML models (R² > 0.90, RMSE < 2°C), automated Databricks pipelines, and RAG document QA systems." />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0B0C0E" />
+  <title>Pavan Jangid — From Thermal Power to Neural Power</title>
+  <meta name="description" content="Interactive 3D Digital Twin portfolio of Pavan Jangid — Data Scientist, Machine Learning Engineer &amp; Applied AI. Azure Databricks, Delta Lake, MLflow, Industrial ML, and RAG systems." />
+  <meta property="og:title" content="Pavan Jangid — Thermal Power to Neural Power" />
+  <meta property="og:description" content="Procedural WebGL steam turbine, Lakehouse lattice, interactive GLSL furnace surface, and live cosine-similarity vector galaxy." />
+  <meta name="theme-color" content="#07080A" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-  <!-- Subtle inline SVG favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0C0E'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23E08A3C' stroke-width='2.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-size='24' font-weight='700' fill='%23F2EFE9'%3EPJ%3C/text%3E%3C/svg%3E" />
-
-  <!-- Google Fonts: Bricolage Grotesque, Instrument Serif, IBM Plex Sans & Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css" />
-  <script src="./app.js" defer></script>
+  <script type="module" src="./src/main.js"></script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
+  <!-- Calibration Preloader (0 -> 3,000 RPM) -->
+  <div id="preloader" class="preloader" aria-live="polite">
+    <div class="preloader-ring">
+      <span id="pre-rpm" class="preloader-rpm">0000</span>
+      <span class="preloader-unit">RPM</span>
+    </div>
+    <span class="preloader-label">Initializing Thermal → Neural Digital Twin</span>
+  </div>
 
-  <!-- =========================================================
-       STICKY NAVIGATION BAR
-       ========================================================= -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#overview" class="brand" aria-label="Pavan Jangid Home">
+  <!-- Full-Screen Persistent 6-Act WebGL Stage -->
+  <canvas id="gl-canvas" aria-hidden="true"></canvas>
+  <div class="stage-vignette" aria-hidden="true"></div>
+  <div id="scene-pins" aria-hidden="true"></div>
+
+  <!-- Fixed Minimalist HUD Header -->
+  <header class="hud-header">
+    <div class="hud-inner">
+      <a href="#act-1" class="brand" aria-label="Pavan Jangid Home">
         <span class="brand-mark">PJ</span>
-        <span class="brand-name">Pavan Jangid</span>
-        <span class="brand-sub">Data Science · Applied AI</span>
+        <span class="brand-text">Pavan Jangid</span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="#overview" class="nav-link active" data-section="overview">Overview</a>
-        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
-        <a href="#systems" class="nav-link" data-section="systems">Systems</a>
-        <a href="#playground" class="nav-link" data-section="playground">Lab</a>
-        <a href="#skills" class="nav-link" data-section="skills">Stack</a>
-        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      <nav class="hud-acts" aria-label="Acts">
+        <button class="act-nav-btn active" data-act="act-1">01 Ignition</button>
+        <button class="act-nav-btn" data-act="act-2">02 Steel→Code</button>
+        <button class="act-nav-btn" data-act="act-3">03 Lakehouse</button>
+        <button class="act-nav-btn" data-act="act-4">04 Thermal ML</button>
+        <button class="act-nav-btn" data-act="act-5">05 RAG Galaxy</button>
+        <button class="act-nav-btn" data-act="act-6">06 Command</button>
       </nav>
 
-      <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch between dark obsidian and light blueprint theme" title="Toggle theme">
-          <!-- Moon (shown in dark mode) -->
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      <div class="hud-controls">
+        <button id="audio-toggle" class="pill-btn" type="button" aria-pressed="false" title="Toggle synthesized ambient audio">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path id="audio-wave" d="M15.5 8.5a5 5 0 010 7" opacity="0.35"></path>
           </svg>
-          <!-- Sun (shown in light mode) -->
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
-          </svg>
+          <span class="hide-xs" id="audio-label">SFX OFF</span>
         </button>
 
-        <button type="button" class="btn-brief" data-open-brief>
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>60s Brief</span>
-        </button>
-
-        <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
-          </svg>
+        <button id="exec-toggle" class="pill-btn accent" type="button" aria-pressed="false">
+          <span class="pulse-dot" style="width:6px;height:6px;" aria-hidden="true"></span>
+          <span id="exec-label">Executive Mode</span>
         </button>
       </div>
     </div>
-
-    <!-- Mobile Navigation Panel -->
-    <div id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
-      <div class="container mobile-nav-grid">
-        <a href="#overview" class="mobile-nav-link active" data-section="overview">00 · Overview</a>
-        <a href="#experience" class="mobile-nav-link" data-section="experience">01 · Experience</a>
-        <a href="#systems" class="mobile-nav-link" data-section="systems">02 · Systems</a>
-        <a href="#playground" class="mobile-nav-link" data-section="playground">03 · Lab</a>
-        <a href="#skills" class="mobile-nav-link" data-section="skills">04 · Stack</a>
-        <a href="#contact" class="mobile-nav-link" data-section="contact">05 · Contact</a>
-      </div>
-    </div>
-
-    <div class="scroll-progress-track" aria-hidden="true">
-      <div id="scroll-progress" class="scroll-progress-bar"></div>
-    </div>
+    <div class="progress-line" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
   </header>
 
-  <!-- Right-Edge Calibrated Telemetry Rail (Desktop >= 1320px) -->
-  <aside id="telemetry-rail" class="telemetry-rail" aria-label="Scroll progress telemetry">
-    <span id="rail-phase" class="rail-phase">MECH</span>
+  <!-- Right-Edge Calibrated Telemetry Rail -->
+  <aside class="telemetry-rail" aria-label="Scroll progress">
+    <span id="rail-code" class="rail-code">HERO</span>
     <div class="rail-track-wrap">
-      <div class="rail-track" aria-hidden="true">
-        <div id="rail-fill" class="rail-fill"></div>
-      </div>
-      <div id="rail-ticks" class="rail-ticks" aria-hidden="true"></div>
-      <div class="rail-dots" role="navigation" aria-label="Jump to section">
-        <a href="#overview" class="rail-dot active" data-section="overview" title="Overview" aria-label="Jump to Overview"></a>
-        <a href="#experience" class="rail-dot" data-section="experience" title="Experience" aria-label="Jump to Experience"></a>
-        <a href="#systems" class="rail-dot" data-section="systems" title="Systems" aria-label="Jump to Systems"></a>
-        <a href="#playground" class="rail-dot" data-section="playground" title="Interactive Lab" aria-label="Jump to Interactive Lab"></a>
-        <a href="#skills" class="rail-dot" data-section="skills" title="Stack &amp; Certs" aria-label="Jump to Stack and Certifications"></a>
-        <a href="#contact" class="rail-dot" data-section="contact" title="Contact" aria-label="Jump to Contact"></a>
-      </div>
+      <div class="rail-track"><div id="rail-fill" class="rail-fill"></div></div>
+      <div class="rail-dots" id="rail-dots"></div>
     </div>
     <span id="rail-pct" class="rail-pct">00%</span>
   </aside>
 
-  <main id="main-content">
-    <!-- =========================================================
-         HERO: EDITORIAL INDUSTRIAL SPLIT
-         ========================================================= -->
-    <section id="overview" class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <!-- Left Column -->
-          <div id="hero-copy-col" class="hero-parallax-layer">
-            <div class="hero-status">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span>Data Scientist · Adani Power Ltd. · Ahmedabad, IN</span>
-            </div>
-
-            <h1 class="hero-title">Pavan Jangid</h1>
-
-            <p class="hero-tagline">
-              From thermal power to <em>neural power.</em>
-            </p>
-
-            <p class="hero-summary">
-              Data Scientist &amp; Applied AI Engineer with 4+ years across power generation, industrial operations, and production analytics. I design Databricks &amp; Delta Lake pipelines, MLflow-tracked industrial ML models, and RAG-based document intelligence applications.
-            </p>
-
-            <div class="hero-cta-row">
-              <a href="#systems" class="btn btn-primary">Explore Work ↓</a>
-              <button type="button" class="btn btn-secondary" data-open-brief>60s Executive Brief</button>
-              <button type="button" class="btn btn-ghost" data-copy-email>Copy Email</button>
-            </div>
-
-            <div class="hero-meta-links">
-              <a href="#contact" class="hero-meta-link" data-config-link="linkedin">LinkedIn ↗</a>
-              <a href="#contact" class="hero-meta-link" data-config-link="github">GitHub ↗</a>
-              <a href="#contact" class="hero-meta-link" data-config-link="resume">Resume PDF ↓</a>
-              <span>+91-9106940780</span>
-            </div>
+  <!-- =========================================================
+       CINEMATIC 6-ACT SCROLLYTELLING STORY
+       ========================================================= -->
+  <div class="story-wrapper" id="story-wrapper">
+    <!-- ACT I: IGNITION -->
+    <section id="act-1" class="act">
+      <div class="act-inner">
+        <div class="hud-panel is-hero">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Data Scientist · Adani Power Ltd. · Ahmedabad, IN</span>
           </div>
 
-          <!-- Right Column: Precision Turbine-to-Neural Instrument -->
-          <aside id="hero-instrument-card" class="instrument-card hero-parallax-layer" aria-label="Precision turbine and telemetry emblem">
-            <div class="instrument-top">
-              <span>SPEC // PJ-01</span>
-              <span>23.0225° N, 72.5714° E</span>
-            </div>
+          <h1 class="hero-title">Pavan Jangid</h1>
+          <p class="hero-sub">From thermal power to <em>neural power.</em></p>
+          <p class="hero-desc">
+            4+ years bridging physical power-plant engineering, Azure Databricks lakehouses, operational ML (R² &gt; 0.90, RMSE &lt; 2°C), and RAG-based applied AI.
+          </p>
 
-            <div class="instrument-svg-wrap">
-              <svg class="instrument-svg" viewBox="0 0 360 360" role="img" aria-label="Stylized turbine rotor geometry representing transition from mechanical engineering to applied AI">
-                <defs>
-                  <linearGradient id="ringAccent" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.95" />
-                    <stop offset="60%" stop-color="var(--accent)" stop-opacity="0.22" />
-                    <stop offset="100%" stop-color="var(--signal)" stop-opacity="0.8" />
-                  </linearGradient>
-                </defs>
-
-                <!-- Outer blueprint frame rings -->
-                <circle cx="180" cy="180" r="160" fill="none" stroke="var(--rule)" stroke-width="1" />
-                <circle cx="180" cy="180" r="146" fill="none" stroke="url(#ringAccent)" stroke-width="1.5" stroke-dasharray="6 7" />
-
-                <!-- Scroll-linked outer calibration ticks -->
-                <g id="hero-rotor-outer" class="rotor-outer">
-                  <g id="hero-tick-ring" stroke="var(--ink-3)" stroke-width="1.2" opacity="0.72"></g>
-                  <!-- Cardinal markers -->
-                  <text x="180" y="16" text-anchor="middle" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.6">THERMAL</text>
-                  <text x="180" y="352" text-anchor="middle" fill="var(--signal)" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.6">NEURAL</text>
-                  <text x="14" y="183" text-anchor="start" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace" font-size="9">ML</text>
-                  <text x="346" y="183" text-anchor="end" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace" font-size="9">RAG</text>
-                </g>
-
-                <!-- Slowly rotating turbine vane geometry -->
-                <g id="hero-rotor-inner" class="rotor-inner">
-                  <g id="hero-blade-ring"></g>
-                  <circle cx="180" cy="180" r="98" fill="none" stroke="var(--rule-strong)" stroke-width="1" />
-                  <!-- Orbiting telemetry nodes -->
-                  <circle cx="180" cy="82" r="4" fill="var(--accent)" />
-                  <circle cx="278" cy="180" r="3.5" fill="var(--signal)" />
-                  <circle cx="180" cy="278" r="3.5" fill="var(--cobalt)" />
-                  <circle cx="82" cy="180" r="3" fill="var(--ink-2)" />
-                </g>
-
-                <!-- Axis crosshairs -->
-                <line x1="126" y1="180" x2="234" y2="180" stroke="var(--rule)" stroke-width="1" />
-                <line x1="180" y1="126" x2="180" y2="234" stroke="var(--rule)" stroke-width="1" />
-
-                <!-- Center Core Plate -->
-                <circle cx="180" cy="180" r="56" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.6" />
-                <circle cx="180" cy="180" r="46" fill="none" stroke="var(--rule)" stroke-width="1" />
-                <text x="180" y="176" text-anchor="middle" fill="var(--ink)" font-family="Bricolage Grotesque, sans-serif" font-size="30" font-weight="800" letter-spacing="-1">PJ</text>
-                <text x="180" y="196" text-anchor="middle" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.8">MECH → AI</text>
-              </svg>
-            </div>
-
-            <div class="instrument-bottom">
-              <div class="inst-cell">
-                <span class="inst-cell-label">Domain</span>
-                <span class="inst-cell-val is-accent">Power Ops</span>
-              </div>
-              <div class="inst-cell">
-                <span class="inst-cell-label">Platform</span>
-                <span class="inst-cell-val">Databricks</span>
-              </div>
-              <div class="inst-cell">
-                <span class="inst-cell-label">Model Acc.</span>
-                <span class="inst-cell-val is-signal">R² &gt; 0.90</span>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <!-- Hairline KPI Ledger -->
-        <div class="kpi-ledger" aria-label="Key career highlights">
-          <div class="kpi-cell">
-            <div class="kpi-num">4+ yrs</div>
-            <div class="kpi-label">Power generation, industrial ops &amp; applied AI</div>
+          <div class="cta-row">
+            <a href="#act-6" class="btn btn-primary" data-scroll-to="act-6">Selected Systems ↓</a>
+            <a href="./assets/Pavan_Jangid_Resume.pdf" download class="btn btn-secondary">Resume PDF ↓</a>
+            <button type="button" class="btn btn-ghost" data-copy-email>Copy Email</button>
           </div>
-          <div class="kpi-cell">
-            <div class="kpi-num signal">R² &gt; 0.90</div>
-            <div class="kpi-label">RMSE &lt; 2°C operational temp-prediction ML</div>
+
+          <div class="hero-kpis">
+            <div class="kpi-tile"><div class="kpi-val">4+ yrs</div><div class="kpi-lbl">Industrial &amp; AI Exp</div></div>
+            <div class="kpi-tile"><div class="kpi-val signal">R² &gt; 0.90</div><div class="kpi-lbl">RMSE &lt; 2°C Temp ML</div></div>
+            <div class="kpi-tile"><div class="kpi-val accent">~20 users</div><div class="kpi-lbl">Ops Reporting Platform</div></div>
+            <div class="kpi-tile"><div class="kpi-val">DP-3011</div><div class="kpi-lbl">Azure Databricks Cert</div></div>
           </div>
-          <div class="kpi-cell">
-            <div class="kpi-num accent">~20 users</div>
-            <div class="kpi-label">Avg. stakeholders on centralized ops platform</div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-num">DP-3011</div>
-            <div class="kpi-label">Microsoft Azure Databricks certification</div>
+
+          <div class="scroll-cue">
+            <span class="scroll-line" aria-hidden="true"></span>
+            <span>Scroll to explode the turbine</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         THESIS BAND
-         ========================================================= -->
-    <section class="thesis-band" aria-label="Career philosophy">
-      <div class="container reveal">
-        <blockquote class="thesis-quote">
-          “I didn’t just model industrial systems — I started by <span>maintaining</span> them.”
-        </blockquote>
-        <div class="trajectory-strip" aria-label="Career progression">
-          <span class="traj-step"><strong>2017–20</strong> B.E. Mechanical Eng.</span>
-          <span class="traj-arrow" aria-hidden="true">→</span>
-          <span class="traj-step"><strong>2021–23</strong> SAP PM &amp; Maintenance</span>
-          <span class="traj-arrow" aria-hidden="true">→</span>
-          <span class="traj-step"><strong>2023–25</strong> PGDM Big Data Analytics</span>
-          <span class="traj-arrow" aria-hidden="true">→</span>
-          <span class="traj-step is-current"><strong>2025–Now</strong> Data Scientist, Analytics CoE</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         01 // EXPERIENCE TIMELINE (STRICT REVERSE CHRONOLOGICAL)
-         ========================================================= -->
-    <section id="experience" class="section">
-      <div class="container section-container-rel">
-        <span class="section-ghost-num" data-parallax-num aria-hidden="true">01</span>
-        <div class="section-header reveal">
-          <div class="section-heading-group">
-            <div class="eyebrow">01 // Career Timeline</div>
-            <h2 class="section-title">Experience Across Plant Floor &amp; Cloud</h2>
-            <p class="section-lead">
-              Reverse-chronological record uniting thermal power domain expertise, data engineering pipelines, MLOps deployment, and enterprise AI applications.
-            </p>
+    <!-- ACT II: EXPLODED CAD — MECHANICAL TO NLP TRIAGE -->
+    <section id="act-2" class="act act-tall">
+      <div class="act-inner">
+        <div class="hud-panel">
+          <div class="eyebrow">Act 02 // Disassembly · 2021–2023</div>
+          <h2 class="act-title">“I didn’t just model industrial systems — I started by <em>maintaining</em> them.”</h2>
+          <div class="role-meta-bar">
+            <span class="badge badge-accent">Asst. Manager — Mechanical Maintenance</span>
+            <span class="badge">Adani Power Ltd.</span>
+            <span class="badge">Jan 2021 – Jun 2023</span>
           </div>
-
-          <div class="segmented" role="group" aria-label="Experience detail density">
-            <button type="button" class="seg-btn active exp-view-btn" data-view="detailed" aria-pressed="true">Detailed</button>
-            <button type="button" class="seg-btn exp-view-btn" data-view="compact" aria-pressed="false">Compact</button>
-          </div>
-        </div>
-
-        <div id="timeline-list" class="timeline">
-          <div id="timeline-progress-line" class="timeline-progress-line" aria-hidden="true"></div>
-          <!-- Role 1: Data Scientist — Adani Power -->
-          <article class="role-card is-current reveal">
-            <span class="role-node" aria-hidden="true"></span>
-            <div class="role-head">
-              <div>
-                <h3 class="role-title">Data Scientist — Analytics Center of Excellence</h3>
-                <p class="role-company">Adani Power Ltd.</p>
-              </div>
-              <div class="role-date-wrap">
-                <span class="badge badge-signal">
-                  <span class="pulse-dot" style="width:6px;height:6px;" aria-hidden="true"></span>
-                  Current
-                </span>
-                <span class="badge">Jun 2025 – Present</span>
-              </div>
-            </div>
-
-            <div class="role-groups cols-2">
-              <div>
-                <div class="role-group-label">Industrial ML &amp; Reliability</div>
-                <ul class="role-bullets">
-                  <li>Develop machine learning solutions for <strong>power-plant performance, equipment reliability, predictive maintenance,</strong> and operational optimization using plant data.</li>
-                  <li>Built and evaluated temperature-prediction models achieving <strong>R² &gt; 0.90</strong> and <strong>RMSE &lt; 2°C</strong> on the relevant prediction use case.</li>
-                  <li>Use <strong>MLflow</strong> for experiment tracking and model registration to maintain reproducible experiment and model records.</li>
-                  <li>Collaborate with engineering and operations stakeholders to translate plant challenges into analytical use cases, define KPIs, and communicate model outputs.</li>
-                </ul>
-              </div>
-              <div>
-                <div class="role-group-label">Databricks, CI/CD &amp; Platforms</div>
-                <ul class="role-bullets">
-                  <li>Develop <strong>Azure Databricks</strong> workflows using notebooks and <strong>Delta Lake</strong> for data ingestion, processing, and analytics.</li>
-                  <li>Configure <strong>Databricks Jobs and Workflows</strong> to automate recurring data ingestion and processing for repeatable data and ML workloads.</li>
-                  <li>Implement <strong>GitLab CI/CD</strong> to deploy Databricks applications and automated ingestion jobs, streamlining delivery.</li>
-                  <li>Consolidated operational reports from <strong>IEX, MERIT India, NPP,</strong> and other platforms into a centralized reporting platform serving an average of <strong>~20 stakeholders</strong>.</li>
-                </ul>
-              </div>
-            </div>
-
-            <p class="role-compact-summary">
-              Builds operational ML models (R² &gt; 0.90, RMSE &lt; 2°C), Azure Databricks &amp; Delta Lake pipelines, MLflow tracking, GitLab CI/CD deployments, and a centralized IEX/MERIT/NPP reporting platform supporting ~20 stakeholders.
-            </p>
-
-            <div class="role-tags">
-              <span class="tag">Azure Databricks</span>
-              <span class="tag">Delta Lake</span>
-              <span class="tag">MLflow</span>
-              <span class="tag">GitLab CI/CD</span>
-              <span class="tag">Databricks Apps</span>
-              <span class="tag">Predictive Maintenance</span>
-              <span class="tag">Python &amp; SQL</span>
-            </div>
-          </article>
-
-          <!-- Role 2: Data Science Intern — Adani Skills & Education -->
-          <article class="role-card reveal">
-            <span class="role-node" aria-hidden="true"></span>
-            <div class="role-head">
-              <div>
-                <h3 class="role-title">Data Science Intern — Tech Platform</h3>
-                <p class="role-company">Adani Skills &amp; Education</p>
-              </div>
-              <div class="role-date-wrap">
-                <span class="badge">Jan 2025 – May 2025</span>
-              </div>
-            </div>
-
-            <div class="role-groups">
-              <ul class="role-bullets">
-                <li>Developed <strong>data-cleaning and validation workflows</strong> to improve quality and consistency of datasets used for analytics and reporting.</li>
-                <li>Performed <strong>exploratory data analysis</strong> on candidate and placement data to identify trends and generate insights for business stakeholders.</li>
-                <li>Developed <strong>WhatsApp chatbot solutions</strong> to automate candidate queries and outreach.</li>
-                <li>Built interactive dashboards providing visibility into talent supply, demand, and placement metrics.</li>
-              </ul>
-            </div>
-
-            <p class="role-compact-summary">
-              Built data-cleaning/validation pipelines, candidate &amp; placement EDA, WhatsApp API chatbot automation for outreach, and interactive talent supply/demand dashboards.
-            </p>
-
-            <div class="role-tags">
-              <span class="tag">Python</span>
-              <span class="tag">EDA</span>
-              <span class="tag">WhatsApp APIs</span>
-              <span class="tag">Data Validation</span>
-              <span class="tag">Interactive Dashboards</span>
-            </div>
-          </article>
-
-          <!-- Role 3: Data Analyst — River Edge Analytics -->
-          <article class="role-card reveal">
-            <span class="role-node" aria-hidden="true"></span>
-            <div class="role-head">
-              <div>
-                <h3 class="role-title">Data Analyst</h3>
-                <p class="role-company">River Edge Analytics Pvt. Ltd.</p>
-              </div>
-              <div class="role-date-wrap">
-                <span class="badge">Apr 2024 – Jul 2024</span>
-              </div>
-            </div>
-
-            <div class="role-groups">
-              <ul class="role-bullets">
-                <li>Developed Python scripts and reusable utilities for analytics, data processing, and workflow automation.</li>
-                <li>Worked with <strong>Node.js</strong> to support backend and integration requirements for data and analytics products.</li>
-                <li>Integrated <strong>OCR capabilities</strong> into document-processing workflows and contributed to <strong>LLM prompt engineering</strong> for document-intelligence use cases.</li>
-                <li>Automated recurring reporting and data-processing tasks using Python and Excel macros.</li>
-              </ul>
-            </div>
-
-            <p class="role-compact-summary">
-              Delivered reusable Python utilities, Node.js backend integrations, OCR + LLM prompt engineering document-intelligence pipelines, and automated Excel/Python reporting.
-            </p>
-
-            <div class="role-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">OCR Tools</span>
-              <span class="tag">Prompt Engineering</span>
-              <span class="tag">Excel Macros</span>
-            </div>
-          </article>
-
-          <!-- Role 4: Assistant Manager — Mechanical Maintenance -->
-          <article class="role-card reveal">
-            <span class="role-node" aria-hidden="true"></span>
-            <div class="role-head">
-              <div>
-                <h3 class="role-title">Assistant Manager — Mechanical Maintenance</h3>
-                <p class="role-company">Adani Power Ltd.</p>
-              </div>
-              <div class="role-date-wrap">
-                <span class="badge badge-accent">Origin Chapter</span>
-                <span class="badge">Jan 2021 – Jun 2023</span>
-              </div>
-            </div>
-
-            <div class="role-groups">
-              <ul class="role-bullets">
-                <li>Analyzed historical <strong>SAP PM work orders</strong> and collaborated with maintenance technicians to label records for maintenance-task classification.</li>
-                <li>Developed a <strong>logistic-regression classifier and Python/NLP workflow</strong> to categorize text-based maintenance work orders and streamline task triage.</li>
-                <li>Analyzed equipment failure patterns and maintenance history using Python to identify recurring issues and support preventive-maintenance planning.</li>
-                <li>Applied data analysis and automation to maintenance processes, <strong>connecting mechanical-domain knowledge with data-driven decision-making</strong>.</li>
-              </ul>
-            </div>
-
-            <p class="role-compact-summary">
-              Led plant maintenance analytics in SAP PM, partnered with technicians to label records, built a Python/NLP logistic-regression triage classifier, and identified recurring equipment failures.
-            </p>
-
-            <div class="role-tags">
-              <span class="tag">SAP PM</span>
-              <span class="tag">Python / NLP</span>
-              <span class="tag">Logistic Regression</span>
-              <span class="tag">Failure Analysis</span>
-              <span class="tag">Thermal Operations</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         02 // SELECTED SYSTEMS & PROJECTS
-         ========================================================= -->
-    <section id="systems" class="section">
-      <div class="container section-container-rel">
-        <span class="section-ghost-num" data-parallax-num aria-hidden="true">02</span>
-        <div class="section-header reveal">
-          <div class="section-heading-group">
-            <div class="eyebrow">02 // Selected Systems</div>
-            <h2 class="section-title">Deployed ML, Pipelines &amp; Applied AI</h2>
-            <p class="section-lead">
-              Four representative projects spanning thermal power optimization, data integration, RAG document QA, and deep-learning time series. Select any card for its architecture diagram and breakdown.
-            </p>
-          </div>
-        </div>
-
-        <div class="projects-grid">
-          <!-- Project 1: Combustion Optimization -->
-          <button type="button" class="project-card reveal" data-project="combustion">
-            <div>
-              <div class="project-top">
-                <span class="badge badge-accent">Industrial ML</span>
-                <span class="project-num">SYSTEM 01</span>
-              </div>
-
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 360 76" class="scrub-svg" data-scrub-svg="combustion">
-                  <defs>
-                    <clipPath id="clip-comb">
-                      <rect class="scrub-clip-rect" x="0" y="0" width="360" height="76" />
-                    </clipPath>
-                  </defs>
-                  <line x1="0" y1="60" x2="360" y2="60" stroke="var(--rule)" stroke-width="1" />
-                  <line x1="0" y1="36" x2="360" y2="36" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4" />
-                  <g clip-path="url(#clip-comb)">
-                    <path d="M 8 52 C 50 48, 70 28, 118 32 S 190 46, 240 24 S 300 30, 352 20" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
-                    <path d="M 8 54 C 50 49, 70 30, 118 33 S 190 45, 240 26 S 300 31, 352 22" fill="none" stroke="var(--signal)" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round" />
-                  </g>
-                  <circle class="scrub-lock-dot" data-lock-at="0.68" cx="240" cy="24" r="4" fill="var(--accent)" />
-                  <circle class="scrub-lock-dot" data-lock-at="0.68" cx="240" cy="24" r="9" fill="none" stroke="var(--accent)" stroke-width="1" opacity="0.45" />
-                  <text x="10" y="14" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace" font-size="9">BOILER TEMP TARGET vs PRED</text>
-                  <text x="350" y="14" text-anchor="end" fill="var(--signal)" font-family="IBM Plex Mono, monospace" font-size="9">HEAT-RATE OPT</text>
-                </svg>
-              </div>
-
-              <h3 class="project-title">Combustion Optimization</h3>
-              <p class="project-desc">
-                ML models using boiler operating parameters and plant data to analyze and optimize combustion conditions against operational temperature targets for heat-rate and fuel-cost efficiency.
-              </p>
-            </div>
-
-            <div class="project-footer">
-              <div class="project-stack">
-                <span class="tag">Python</span>
-                <span class="tag">scikit-learn</span>
-                <span class="tag">MLflow</span>
-              </div>
-              <span class="project-cta">Inspect Case Study →</span>
-            </div>
-          </button>
-
-          <!-- Project 2: Centralized Power-Operations Reporting Platform -->
-          <button type="button" class="project-card reveal" data-project="reporting">
-            <div>
-              <div class="project-top">
-                <span class="badge badge-cobalt">Data Engineering</span>
-                <span class="project-num">SYSTEM 02</span>
-              </div>
-
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 360 76" class="scrub-svg" data-scrub-svg="reporting">
-                  <defs>
-                    <clipPath id="clip-rep">
-                      <rect class="scrub-clip-rect" x="0" y="0" width="360" height="76" />
-                    </clipPath>
-                  </defs>
-                  <g font-family="IBM Plex Mono, monospace" font-size="8.5" text-anchor="middle">
-                    <rect x="6" y="8" width="58" height="17" rx="4" fill="var(--bg-card)" stroke="var(--rule-strong)" />
-                    <text x="35" y="19.5" fill="var(--ink-2)">IEX</text>
-                    <rect x="6" y="30" width="58" height="17" rx="4" fill="var(--bg-card)" stroke="var(--rule-strong)" />
-                    <text x="35" y="41.5" fill="var(--ink-2)">MERIT</text>
-                    <rect x="6" y="52" width="58" height="17" rx="4" fill="var(--bg-card)" stroke="var(--rule-strong)" />
-                    <text x="35" y="63.5" fill="var(--ink-2)">NPP</text>
-
-                    <g clip-path="url(#clip-rep)">
-                      <path d="M64 16 C92 16, 92 38, 118 38 M64 38 L118 38 M64 60 C92 60, 92 38, 118 38" stroke="var(--cobalt)" stroke-width="1.3" fill="none" />
-                      <path d="M208 38 L244 38" stroke="var(--signal)" stroke-width="1.3" stroke-dasharray="3 3" />
-                    </g>
-
-                    <rect x="118" y="21" width="90" height="34" rx="6" fill="var(--cobalt-soft)" stroke="var(--cobalt-border)" />
-                    <text x="163" y="36" fill="var(--ink)">Databricks</text>
-                    <text x="163" y="47" fill="var(--cobalt)" font-size="7.5">Delta Lake</text>
-
-                    <rect class="scrub-lock-dot" data-lock-at="0.68" x="244" y="21" width="108" height="34" rx="6" fill="var(--signal-soft)" stroke="var(--signal-border)" />
-                    <text x="298" y="36" fill="var(--ink)">Unified Portal</text>
-                    <text x="298" y="47" fill="var(--signal)" font-size="7.5">~20 stakeholders</text>
-                  </g>
-                </svg>
-              </div>
-
-              <h3 class="project-title">Centralized Power-Operations Reporting Platform</h3>
-              <p class="project-desc">
-                Consolidated operational reports and data from IEX, MERIT India, and NPP into one centralized platform, eliminating manual multi-portal downloads for ~20 stakeholders on average.
-              </p>
-            </div>
-
-            <div class="project-footer">
-              <div class="project-stack">
-                <span class="tag">Azure Databricks</span>
-                <span class="tag">Delta Lake</span>
-                <span class="tag">GitLab CI/CD</span>
-              </div>
-              <span class="project-cta">Inspect Case Study →</span>
-            </div>
-          </button>
-
-          <!-- Project 3: DocuQuery AI Lite -->
-          <button type="button" class="project-card reveal" data-project="docuquery">
-            <div>
-              <div class="project-top">
-                <span class="badge badge-signal">GenAI &amp; RAG</span>
-                <span class="project-num">SYSTEM 03</span>
-              </div>
-
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 360 76" class="scrub-svg" data-scrub-svg="docuquery">
-                  <defs>
-                    <clipPath id="clip-rag">
-                      <rect class="scrub-clip-rect" x="0" y="0" width="360" height="76" />
-                    </clipPath>
-                  </defs>
-                  <g font-family="IBM Plex Mono, monospace" font-size="8.5" text-anchor="middle">
-                    <rect x="10" y="21" width="66" height="34" rx="6" fill="var(--bg-card)" stroke="var(--rule-strong)" />
-                    <text x="43" y="36" fill="var(--ink)">PDFs</text>
-                    <text x="43" y="47" fill="var(--ink-3)" font-size="7.5">Upload</text>
-
-                    <g clip-path="url(#clip-rag)">
-                      <path d="M76 38 L108 38" stroke="var(--accent)" stroke-width="1.5" />
-                      <path d="M192 38 L224 38" stroke="var(--signal)" stroke-width="1.5" />
-                    </g>
-
-                    <rect class="scrub-lock-dot" data-lock-at="0.40" x="108" y="21" width="84" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent-border)" />
-                    <text x="150" y="36" fill="var(--ink)">Semantic</text>
-                    <text x="150" y="47" fill="var(--accent)" font-size="7.5">Retrieval</text>
-
-                    <rect class="scrub-lock-dot" data-lock-at="0.72" x="224" y="21" width="124" height="34" rx="6" fill="var(--signal-soft)" stroke="var(--signal-border)" />
-                    <text x="286" y="36" fill="var(--ink)">Llama 2 · RAG</text>
-                    <text x="286" y="47" fill="var(--signal)" font-size="7.5">Streamlit QA UI</text>
-                  </g>
-                </svg>
-              </div>
-
-              <h3 class="project-title">DocuQuery AI Lite</h3>
-              <p class="project-desc">
-                Document question-answering application built with Streamlit and Llama 2 supporting semantic search and retrieval-augmented QA across uploaded PDF documents.
-              </p>
-            </div>
-
-            <div class="project-footer">
-              <div class="project-stack">
-                <span class="tag">Streamlit</span>
-                <span class="tag">Llama 2</span>
-                <span class="tag">RAG / NLP</span>
-              </div>
-              <span class="project-cta">Inspect Case Study →</span>
-            </div>
-          </button>
-
-          <!-- Project 4: Clinker Prediction -->
-          <button type="button" class="project-card reveal" data-project="clinker">
-            <div>
-              <div class="project-top">
-                <span class="badge badge-alert">Deep Learning</span>
-                <span class="project-num">SYSTEM 04</span>
-              </div>
-
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 360 76" class="scrub-svg" data-scrub-svg="clinker">
-                  <defs>
-                    <clipPath id="clip-clink">
-                      <rect class="scrub-clip-rect" x="0" y="0" width="360" height="76" />
-                    </clipPath>
-                  </defs>
-                  <line x1="0" y1="54" x2="360" y2="54" stroke="var(--rule)" stroke-width="1" />
-                  <g clip-path="url(#clip-clink)">
-                    <path d="M8 50 L48 48 L88 51 L128 45 L168 47 L206 42 L228 20 L248 46 L288 49 L328 45 L352 47" fill="none" stroke="var(--ink-2)" stroke-width="1.8" stroke-linejoin="round" />
-                  </g>
-                  <g class="scrub-lock-dot" data-lock-at="0.64">
-                    <circle cx="228" cy="20" r="10" fill="var(--alert-soft)" stroke="var(--alert)" stroke-width="1.2" />
-                    <circle cx="228" cy="20" r="3.5" fill="var(--alert)" />
-                    <text x="246" y="18" fill="var(--alert)" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">EARLY RISK SIGNAL</text>
-                  </g>
-                  <text x="10" y="14" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace" font-size="9">TIME-SERIES ANOMALY</text>
-                </svg>
-              </div>
-
-              <h3 class="project-title">Clinker Prediction</h3>
-              <p class="project-desc">
-                Deep-learning time-series models predicting catalytic clinker formation to give plant engineers advance indication of potential equipment risk.
-              </p>
-            </div>
-
-            <div class="project-footer">
-              <div class="project-stack">
-                <span class="tag">TensorFlow / Keras</span>
-                <span class="tag">Time Series</span>
-                <span class="tag">Anomaly Detection</span>
-              </div>
-              <span class="project-cta">Inspect Case Study →</span>
-            </div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         03 // INTERACTIVE ENGINEERING LAB
-         ========================================================= -->
-    <section id="playground" class="section">
-      <div class="container section-container-rel">
-        <span class="section-ghost-num" data-parallax-num aria-hidden="true">03</span>
-        <div class="section-header reveal">
-          <div class="section-heading-group">
-            <div class="eyebrow">03 // Interactive Lab</div>
-            <h2 class="section-title">Explore How the Systems Work</h2>
-            <p class="section-lead">
-              Client-side conceptual demos illustrating the modeling, data-pipeline, and retrieval patterns behind my portfolio. All simulated figures are clearly labeled.
-            </p>
-          </div>
-        </div>
-
-        <div class="lab-tabs" role="tablist" aria-label="Interactive engineering demos">
-          <button type="button" class="lab-tab active" role="tab" aria-selected="true" aria-controls="panel-combustion" id="tab-combustion" data-lab="combustion">
-            <span class="lab-tab-num">01</span>
-            <span>Combustion &amp; Clinker Simulator</span>
-          </button>
-          <button type="button" class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-pipeline" id="tab-pipeline" data-lab="pipeline">
-            <span class="lab-tab-num">02</span>
-            <span>Power-Data Pipeline Explorer</span>
-          </button>
-          <button type="button" class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-rag" id="tab-rag" data-lab="rag">
-            <span class="lab-tab-num">03</span>
-            <span>DocuQuery RAG Walkthrough</span>
-          </button>
-        </div>
-
-        <div class="lab-shell reveal">
-          <!-- LAB PANEL 1: COMBUSTION & CLINKER SIMULATOR -->
-          <div id="panel-combustion" class="lab-panel active" role="tabpanel" aria-labelledby="tab-combustion" data-lab-panel="combustion">
-            <div class="lab-bar">
-              <div>
-                <h3 class="lab-title">Combustion &amp; Clinker Response Model</h3>
-                <p class="lab-subtitle">Adjust boiler load and air-to-fuel ratio to inspect predicted temperature behavior and clinker-risk drift.</p>
-              </div>
-              <span class="badge badge-accent">Illustrative Simulation</span>
-            </div>
-
-            <div class="preset-row" aria-label="Scenario presets">
-              <button type="button" class="preset-btn active" data-preset="optimal">Optimal Heat-Rate</button>
-              <button type="button" class="preset-btn" data-preset="peak">Peak Load (96%)</button>
-              <button type="button" class="preset-btn" data-preset="clinker">Low Air / Clinker Risk</button>
-              <button type="button" class="preset-btn" data-preset="excess">High Excess Air</button>
-            </div>
-
-            <div class="sim-grid">
-              <div class="sim-controls">
-                <div class="slider-box">
-                  <div class="slider-head">
-                    <label for="slider-load">Boiler Load (%)</label>
-                    <span id="val-load" class="slider-val">82%</span>
-                  </div>
-                  <input id="slider-load" class="range" type="range" min="50" max="100" step="1" value="82" />
-                  <div class="slider-ticks"><span>50%</span><span>75%</span><span>100%</span></div>
-                </div>
-
-                <div class="slider-box">
-                  <div class="slider-head">
-                    <label for="slider-afr">Air-to-Fuel Ratio (λ)</label>
-                    <span id="val-afr" class="slider-val">1.18</span>
-                  </div>
-                  <input id="slider-afr" class="range" type="range" min="1.05" max="1.35" step="0.01" value="1.18" />
-                  <div class="slider-ticks"><span>1.05 (Rich)</span><span>1.18</span><span>1.35 (Lean)</span></div>
-                </div>
-
-                <div class="sim-metrics">
-                  <div class="metric-box">
-                    <div class="metric-label">Predicted Temp</div>
-                    <div id="sim-temp" class="metric-val">535.0°C</div>
-                  </div>
-                  <div class="metric-box">
-                    <div class="metric-label">Model Deviation</div>
-                    <div id="sim-rmse" class="metric-val signal">±0.8°C</div>
-                  </div>
-                  <div class="metric-box">
-                    <div class="metric-label">Clinker Risk Index</div>
-                    <div id="sim-risk" class="metric-val signal">27%</div>
-                    <div class="risk-meter" aria-hidden="true">
-                      <div id="sim-risk-bar" class="risk-meter-fill"></div>
-                    </div>
-                  </div>
-                  <div class="metric-box">
-                    <div class="metric-label">Envelope Status</div>
-                    <div id="sim-status-badge" class="metric-val signal" style="font-size:0.95rem;padding-top:4px;">OPTIMAL</div>
-                  </div>
-                </div>
-
-                <div id="sim-status-note" class="sim-note">
-                  Operating inside the target excess-air and load window. Synthetic curves illustrate how deviation stays tightly bounded around ML predictions (conceptual analog to RMSE &lt; 2°C benchmark).
-                </div>
-              </div>
-
-              <div class="sim-chart-card">
-                <div class="chart-head">
-                  <span>FURNACE TEMPERATURE RESPONSE (°C)</span>
-                  <div class="legend">
-                    <span class="legend-item"><span class="legend-swatch"></span>Actual</span>
-                    <span class="legend-item"><span class="legend-swatch dashed"></span>ML Predicted</span>
-                    <span class="legend-item"><span class="legend-swatch band"></span>Target Band</span>
-                  </div>
-                </div>
-
-                <svg id="sim-svg" class="sim-svg" viewBox="0 0 560 272" role="img" aria-label="Interactive furnace temperature response chart comparing actual and ML predicted series">
-                  <!-- Y gridlines -->
-                  <g stroke="var(--rule)" stroke-width="1">
-                    <line x1="48" y1="40" x2="544" y2="40" />
-                    <line x1="48" y1="84" x2="544" y2="84" stroke-dasharray="3 4" />
-                    <line x1="48" y1="128" x2="544" y2="128" stroke-dasharray="3 4" />
-                    <line x1="48" y1="172" x2="544" y2="172" stroke-dasharray="3 4" />
-                    <line x1="48" y1="216" x2="544" y2="216" />
-                  </g>
-                  <!-- Y labels -->
-                  <g fill="var(--ink-3)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">
-                    <text x="42" y="44">605°</text>
-                    <text x="42" y="88">570°</text>
-                    <text x="42" y="132">535°</text>
-                    <text x="42" y="176">500°</text>
-                    <text x="42" y="220">465°</text>
-                  </g>
-                  <!-- Target optimal band (520-550°C) -->
-                  <rect id="sim-band" x="48" y="109" width="496" height="38" fill="var(--signal-soft)" stroke="var(--signal-border)" stroke-width="0.6" stroke-dasharray="3 3" />
-                  <!-- Series paths -->
-                  <path id="sim-actual" d="" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                  <path id="sim-pred" d="" fill="none" stroke="var(--signal)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" />
-                  <!-- Clinker spike highlight -->
-                  <circle id="sim-anom-ring" cx="380" cy="100" r="13" fill="var(--alert-soft)" stroke="var(--alert)" stroke-width="1.3" opacity="0" />
-                  <circle id="sim-anom-dot" cx="380" cy="100" r="4" fill="var(--alert)" opacity="0" />
-                  <g id="sim-anom-badge" opacity="0">
-                    <rect id="sim-anom-pill" x="234" y="10" width="128" height="20" rx="5" fill="var(--bg-card)" stroke="var(--alert-border)" stroke-width="1" />
-                    <text id="sim-anom-label" x="298" y="23.5" text-anchor="middle" fill="var(--alert)" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">CLINKER SPIKE RISK</text>
-                  </g>
-                  <!-- Residuals mini strip -->
-                  <line x1="48" y1="246" x2="544" y2="246" stroke="var(--rule)" stroke-width="1" />
-                  <text x="42" y="250" text-anchor="end" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace" font-size="8.5">ERR</text>
-                  <g id="sim-residual-bars"></g>
-                </svg>
-
-                <div class="chart-foot">
-                  <span>Note: Synthetic response curve for demonstration only — not live plant telemetry.</span>
-                  <span id="sim-risk-sub">Horizon: t → t+24 steps</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- LAB PANEL 2: PIPELINE EXPLORER -->
-          <div id="panel-pipeline" class="lab-panel" role="tabpanel" aria-labelledby="tab-pipeline" data-lab-panel="pipeline">
-            <div class="lab-bar">
-              <div>
-                <h3 class="lab-title">Centralized Power-Operations Reporting Architecture</h3>
-                <p class="lab-subtitle">Click any node in the flow graph to inspect its role, technology layer, and operational benefit.</p>
-              </div>
-              <span class="badge badge-cobalt">Architecture Walkthrough</span>
-            </div>
-
-            <div class="pipeline-layout">
-              <div class="pipeline-canvas">
-                <svg class="pipeline-svg" viewBox="0 0 680 280" role="img" aria-label="Interactive pipeline architecture from IEX, MERIT India, and NPP through Azure Databricks and Delta Lake to stakeholders">
-                  <!-- Layer headers -->
-                  <g font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-3)" text-anchor="middle" letter-spacing="1.2">
-                    <text x="74" y="22">SOURCES</text>
-                    <text x="242" y="22">INGEST &amp; STORE</text>
-                    <text x="430" y="22">ORCHESTRATE</text>
-                    <text x="598" y="22">CONSUME</text>
-                  </g>
-
-                  <!-- Edges -->
-                  <path class="pipe-edge" data-from="iex" data-to="notebooks" d="M 134 72 C 160 72, 160 100, 182 100" />
-                  <path class="pipe-edge" data-from="merit" data-to="notebooks" d="M 134 148 C 160 148, 160 100, 182 100" />
-                  <path class="pipe-edge" data-from="npp" data-to="notebooks" d="M 134 224 C 160 224, 160 100, 182 100" />
-                  <path class="pipe-edge" data-from="notebooks" data-to="deltalake" d="M 242 128 L 242 168" />
-                  <path class="pipe-edge" data-from="notebooks" data-to="cicd" d="M 302 100 C 338 100, 338 148, 368 148" />
-                  <path class="pipe-edge" data-from="deltalake" data-to="cicd" d="M 302 198 C 338 198, 338 148, 368 148" />
-                  <path class="pipe-edge" data-from="cicd" data-to="users" d="M 492 148 L 538 148" />
-
-                  <!-- Source Nodes -->
-                  <g class="pipe-node" data-node="iex" tabindex="0" role="button" aria-label="Inspect IEX data source">
-                    <rect x="14" y="48" width="120" height="48" rx="9" />
-                    <text x="74" y="69" text-anchor="middle" fill="var(--ink)" font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="700">IEX</text>
-                    <text x="74" y="84" text-anchor="middle" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace" font-size="9">External Portal</text>
-                  </g>
-
-                  <g class="pipe-node" data-node="merit" tabindex="0" role="button" aria-label="Inspect MERIT India data source">
-                    <rect x="14" y="124" width="120" height="48" rx="9" />
-                    <text x="74" y="145" text-anchor="middle" fill="var(--ink)" font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="700">MERIT India</text>
-                    <text x="74" y="160" text-anchor="middle" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace" font-size="9">External Portal</text>
-                  </g>
-
-                  <g class="pipe-node" data-node="npp" tabindex="0" role="button" aria-label="Inspect NPP data source">
-                    <rect x="14" y="200" width="120" height="48" rx="9" />
-                    <text x="74" y="221" text-anchor="middle" fill="var(--ink)" font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="700">NPP</text>
-                    <text x="74" y="236" text-anchor="middle" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace" font-size="9">External Portal</text>
-                  </g>
-
-                  <!-- Databricks Notebooks -->
-                  <g class="pipe-node active" data-node="notebooks" tabindex="0" role="button" aria-label="Inspect Azure Databricks Notebooks">
-                    <rect x="182" y="72" width="120" height="56" rx="9" />
-                    <text x="242" y="96" text-anchor="middle" fill="var(--ink)" font-family="Bricolage Grotesque, sans-serif" font-size="12.5" font-weight="700">Databricks</text>
-                    <text x="242" y="112" text-anchor="middle" fill="var(--cobalt)" font-family="IBM Plex Mono, monospace" font-size="9">Notebooks / ETL</text>
-                  </g>
-
-                  <!-- Delta Lake -->
-                  <g class="pipe-node" data-node="deltalake" tabindex="0" role="button" aria-label="Inspect Delta Lake storage">
-                    <rect x="182" y="170" width="120" height="56" rx="9" />
-                    <text x="242" y="194" text-anchor="middle" fill="var(--ink)" font-family="Bricolage Grotesque, sans-serif" font-size="12.5" font-weight="700">Delta Lake</text>
-                    <text x="242" y="210" text-anchor="middle" fill="var(--signal)" font-family="IBM Plex Mono, monospace" font-size="9">Curated Tables</text>
-                  </g>
-
-                  <!-- Jobs + GitLab CI/CD -->
-                  <g class="pipe-node" data-node="cicd" tabindex="0" role="button" aria-label="Inspect Jobs, Workflows and GitLab CI/CD">
-                    <rect x="368" y="116" width="124" height="64" rx="9" />
-                    <text x="430" y="142" text-anchor="middle" fill="var(--ink)" font-family="Bricolage Grotesque, sans-serif" font-size="12.5" font-weight="700">Jobs &amp; CI/CD</text>
-                    <text x="430" y="158" text-anchor="middle" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="9">Workflows + GitLab</text>
-                  </g>
-
-                  <!-- Stakeholders -->
-                  <g class="pipe-node" data-node="users" tabindex="0" role="button" aria-label="Inspect stakeholders and Databricks Apps">
-                    <rect x="538" y="116" width="126" height="64" rx="9" />
-                    <text x="601" y="142" text-anchor="middle" fill="var(--ink)" font-family="Bricolage Grotesque, sans-serif" font-size="12.5" font-weight="700">~20 Users</text>
-                    <text x="601" y="158" text-anchor="middle" fill="var(--signal)" font-family="IBM Plex Mono, monospace" font-size="9">Central Platform</text>
-                  </g>
-                </svg>
-              </div>
-
-              <div class="pipe-detail" aria-live="polite">
-                <div>
-                  <div class="flex-between" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <span id="pipe-detail-stage" class="font-mono" style="font-size:10.5px;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;">Stage 02 · Processing</span>
-                    <span id="pipe-detail-badge" class="badge badge-cobalt">Automated ETL</span>
-                  </div>
-                  <h4 id="pipe-detail-title" class="pipe-detail-title">Azure Databricks Notebooks</h4>
-                  <p id="pipe-detail-desc" class="pipe-detail-desc">
-                    Ingests, parses, cleans, and standardizes recurring operational reports from external power-market portals before persisting validated outputs downstream.
-                  </p>
-                  <div id="pipe-detail-tools" class="role-tags" style="margin-top:14px;"></div>
-                </div>
-                <div id="pipe-detail-impact" class="pipe-impact-box">
-                  Replaces ad-hoc spreadsheet preparation with repeatable notebook execution built for production scheduling.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- LAB PANEL 3: DOCUQUERY RAG WALKTHROUGH -->
-          <div id="panel-rag" class="lab-panel" role="tabpanel" aria-labelledby="tab-rag" data-lab-panel="rag">
-            <div class="lab-bar">
-              <div>
-                <h3 class="lab-title">DocuQuery Retrieval-Augmented QA Flow</h3>
-                <p class="lab-subtitle">Select a sample query to step through chunk retrieval, relevance scoring, and grounded answer synthesis.</p>
-              </div>
-              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <span class="badge badge-signal">Concept Demo · Client-Side</span>
-                <button type="button" id="rag-replay-btn" class="btn btn-ghost btn-sm">Replay Trace</button>
-              </div>
-            </div>
-
-            <div class="rag-queries" role="group" aria-label="Sample RAG queries">
-              <button type="button" class="rag-query-btn active" data-rag="clinker">
-                <span class="rag-query-tag">Equipment Risk</span>
-                <span class="rag-query-text-btn">How does the system give advance warning of clinker formation?</span>
-              </button>
-              <button type="button" class="rag-query-btn" data-rag="reporting">
-                <span class="rag-query-tag">Data Integration</span>
-                <span class="rag-query-text-btn">Which power portals are consolidated into the reporting platform?</span>
-              </button>
-              <button type="button" class="rag-query-btn" data-rag="sappm">
-                <span class="rag-query-tag">Maintenance NLP</span>
-                <span class="rag-query-text-btn">How were text-based SAP PM work orders triaged automatically?</span>
-              </button>
-            </div>
-
-            <div class="rag-stepper" aria-label="RAG execution stages">
-              <div class="rag-step done" data-step="1">01 · Query Encoded</div>
-              <div class="rag-step done" data-step="2">02 · Top-3 Retrieval</div>
-              <div class="rag-step done" data-step="3">03 · Context Grounding</div>
-              <div class="rag-step done" data-step="4">04 · Answer Synthesized</div>
-            </div>
-
-            <div class="rag-workspace">
-              <div class="rag-box">
-                <div class="rag-box-head">
-                  <span>Retrieved Context Chunks</span>
-                  <span id="rag-meta">Top-3 matched · Simulated scores</span>
-                </div>
-                <div id="rag-chunks" class="rag-chunks"></div>
-              </div>
-
-              <div class="rag-box" style="display:flex;flex-direction:column;justify-content:space-between;">
-                <div>
-                  <div class="rag-box-head">
-                    <span>Grounded Response</span>
-                    <span style="color:var(--signal);">Cited to Resume Context</span>
-                  </div>
-                  <p id="rag-answer" class="rag-answer-text" aria-live="polite"></p>
-                </div>
-                <div id="rag-sources" class="rag-sources"></div>
-              </div>
-            </div>
+          <ul class="clean-bullets">
+            <li>Analyzed historical <strong>SAP PM work orders</strong> and partnered with maintenance technicians to label records for task classification.</li>
+            <li>Built a <strong>logistic-regression classifier &amp; Python/NLP workflow</strong> turning chaotic fault text into 4 sorted triage streams.</li>
+            <li>Identified recurring equipment failures in Python to guide preventive-maintenance planning — bridging mechanical domain knowledge with data-driven decisions.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">SAP PM</span>
+            <span class="tag">Python / NLP</span>
+            <span class="tag">Logistic Regression</span>
+            <span class="tag">B.E. Mechanical (8.52/10)</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         04 // TECHNICAL STACK, EDUCATION & CERTIFICATIONS
-         ========================================================= -->
-    <section id="skills" class="section">
-      <div class="container section-container-rel">
-        <span class="section-ghost-num" data-parallax-num aria-hidden="true">04</span>
-        <div class="section-header reveal">
-          <div class="section-heading-group">
-            <div class="eyebrow">04 // Capabilities &amp; Credentials</div>
-            <h2 class="section-title">Stack, Education &amp; Certifications</h2>
-            <p class="section-lead">
-              Filtered directly by my resume’s technical domains — covering analytics, cloud platforms, ML lifecycle, generative AI, DevOps, and enterprise tools.
-            </p>
+    <!-- ACT III: LAKEHOUSE — DATABRICKS & DELTA LAKE -->
+    <section id="act-3" class="act act-tall">
+      <div class="act-inner">
+        <div class="hud-panel">
+          <div class="eyebrow">Act 03 // Lakehouse · Data Engineering</div>
+          <h2 class="act-title">Unifying Siloed Power-Market Data at <em>Scale.</em></h2>
+          <div class="role-meta-bar">
+            <span class="badge badge-signal">Current Role</span>
+            <span class="badge badge-cobalt">Analytics Center of Excellence</span>
+            <span class="badge">Jun 2025 – Present</span>
+          </div>
+          <ul class="clean-bullets">
+            <li>Engineered <strong>Azure Databricks</strong> notebooks and <strong>Delta Lake</strong> workflows automating recurring ingestion across <strong>IEX, MERIT India, and NPP</strong>.</li>
+            <li>Configured <strong>Databricks Jobs &amp; Workflows</strong> and <strong>GitLab CI/CD</strong> to deploy automated data jobs and Databricks Apps reliably.</li>
+            <li>Eliminated manual multi-portal compilation, supporting an average of <strong>~20 business &amp; plant stakeholders</strong> from one centralized platform.</li>
+            <li>Prior analytics roles: <strong>River Edge Analytics</strong> (Python, Node.js, OCR + LLM prompt engineering) and <strong>Adani Skills &amp; Education</strong> (data validation, placement EDA, WhatsApp API chatbot).</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Azure Databricks</span>
+            <span class="tag">Delta Lake</span>
+            <span class="tag">GitLab CI/CD</span>
+            <span class="tag">Databricks Apps</span>
+            <span class="tag">DP-3011</span>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Filterable Skills Panel -->
-        <div class="skills-panel reveal">
-          <div class="skills-header">
-            <div>
-              <h3 class="panel-title" style="margin-bottom:4px;">Technical Stack Matrix</h3>
-              <span id="skill-count" class="font-mono" style="font-size:11px;color:var(--ink-3);">Showing all skills</span>
+    <!-- ACT IV: LIVE 3D GLSL THERMAL FURNACE FIELD -->
+    <section id="act-4" class="act act-tall">
+      <div class="act-inner">
+        <div class="hud-panel">
+          <div class="eyebrow">Act 04 // Thermal Field · Interactive GLSL</div>
+          <h2 class="act-title">Deform the <em>3D Furnace</em> Surface Live.</h2>
+          <p class="act-copy">
+            Operational temperature-prediction models at Adani Power achieved <strong style="color:var(--signal);">R² &gt; 0.90</strong> and <strong style="color:var(--signal);">RMSE &lt; 2°C</strong> (tracked with <strong>MLflow</strong>), alongside deep-learning time-series <strong>Clinker Prediction</strong>. Drag the background to orbit the mesh or tune parameters below.
+          </p>
+
+          <div style="margin-top:12px;"><span class="badge badge-accent">Illustrative Simulation · Not Live Plant Telemetry</span></div>
+
+          <div class="sim-presets" id="sim-presets">
+            <button type="button" class="preset-btn active" data-preset="optimal">Optimal</button>
+            <button type="button" class="preset-btn" data-preset="peak">Peak Load</button>
+            <button type="button" class="preset-btn" data-preset="clinker">Clinker Risk</button>
+            <button type="button" class="preset-btn" data-preset="excess">Excess Air</button>
+          </div>
+
+          <div class="sim-sliders">
+            <div class="slider-box">
+              <div class="slider-top">
+                <label for="sim-load">Boiler Load</label>
+                <span id="sim-load-val" class="mono" style="color:var(--accent);font-weight:600;">82%</span>
+              </div>
+              <input id="sim-load" class="range" type="range" min="50" max="100" step="1" value="82" />
             </div>
-
-            <div class="skill-filters" role="group" aria-label="Filter skills by domain">
-              <button type="button" class="skill-filter active" data-cat="all">All</button>
-              <button type="button" class="skill-filter" data-cat="programming">Programming &amp; Data</button>
-              <button type="button" class="skill-filter" data-cat="cloud">Cloud &amp; Data Eng.</button>
-              <button type="button" class="skill-filter" data-cat="ml">ML &amp; Lifecycle</button>
-              <button type="button" class="skill-filter" data-cat="genai">Generative AI</button>
-              <button type="button" class="skill-filter" data-cat="devops">DevOps &amp; Apps</button>
-              <button type="button" class="skill-filter" data-cat="bi">BI &amp; Enterprise</button>
+            <div class="slider-box">
+              <div class="slider-top">
+                <label for="sim-afr">Air-to-Fuel (λ)</label>
+                <span id="sim-afr-val" class="mono" style="color:var(--accent);font-weight:600;">1.18</span>
+              </div>
+              <input id="sim-afr" class="range" type="range" min="1.05" max="1.35" step="0.01" value="1.18" />
             </div>
           </div>
 
+          <div class="sim-readouts">
+            <div class="readout-box"><div class="readout-lbl">Pred. Temp</div><div id="sim-temp" class="readout-val">537.8°C</div></div>
+            <div class="readout-box"><div class="readout-lbl">Mesh Dev.</div><div id="sim-rmse" class="readout-val signal">±0.7°C</div></div>
+            <div class="readout-box"><div class="readout-lbl">Clinker Risk</div><div id="sim-risk" class="readout-val signal">27%</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: 1,500-NODE VECTOR GALAXY (REAL COSINE SIMILARITY) -->
+    <section id="act-5" class="act act-tall">
+      <div class="act-inner">
+        <div class="hud-panel">
+          <div class="eyebrow">Act 05 // Neural Galaxy · Live Cosine Retrieval</div>
+          <h2 class="act-title">Query My Portfolio in <em>Vector Space.</em></h2>
+          <p class="act-copy">
+            Ask a real question below. A client-side <strong>TF-IDF cosine-similarity engine</strong> scores every resume chunk, locks the 3D embedding galaxy onto the winning cluster, and fires live pulse beams.
+          </p>
+
+          <div class="rag-presets" id="rag-presets"></div>
+
+          <form id="rag-form" class="rag-input-row">
+            <input id="rag-input" class="rag-input" type="text" placeholder="Ask about Databricks, clinker, SAP PM, DP-3011..." aria-label="Search portfolio knowledge base" />
+            <button type="submit" class="btn btn-primary btn-sm">Retrieve</button>
+          </form>
+
+          <div class="rag-answer-card" aria-live="polite">
+            <div class="mono" style="font-size:10px;letter-spacing:0.1em;color:var(--signal);margin-bottom:6px;">GROUNDED SYNTHESIS · CLIENT-SIDE TF-IDF</div>
+            <p id="rag-answer" class="rag-answer-text"></p>
+            <div id="rag-matches" class="rag-matches"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT VI: COMMAND CENTER — SYSTEMS, STACK, PORTRAIT & CONTACT -->
+    <section id="act-6" class="act act-closing">
+      <div class="act-inner closing-grid">
+        <!-- Selected Systems Bento -->
+        <div>
+          <div class="section-head-row">
+            <div>
+              <div class="eyebrow">Act 06 // Selected Systems</div>
+              <h2 class="act-title">Deployed ML, Pipelines &amp; <em>Applied AI</em></h2>
+            </div>
+            <span class="mono" style="font-size:11px;color:var(--ink-3);">Click any card to inspect architecture</span>
+          </div>
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+
+        <!-- Filterable Stack Matrix -->
+        <div class="panel-box">
+          <div class="section-head-row" style="margin-bottom:10px;">
+            <div>
+              <h3 class="display" style="font-size:1.35rem;font-weight:700;">Technical Stack Matrix</h3>
+              <span id="skill-count" class="mono" style="font-size:11px;color:var(--ink-3);">All capabilities</span>
+            </div>
+            <div id="skill-filters" class="skill-filters" role="group" aria-label="Filter skills"></div>
+          </div>
           <div id="skills-grid" class="skills-grid"></div>
         </div>
 
-        <!-- Education + All 5 Certifications -->
-        <div class="cred-grid">
-          <div class="panel-card reveal">
-            <h3 class="panel-title">Education</h3>
-            <div class="edu-list">
-              <div class="edu-item is-signal">
-                <div class="edu-degree">PGDM — Big Data Analytics</div>
-                <div class="edu-school">Adani Institute of Digital Technology Management</div>
-                <div class="edu-meta">Jul 2023 – Jun 2025 · CGPA 3.54 / 4.33 (81.6%)</div>
-              </div>
-              <div class="edu-item">
-                <div class="edu-degree">B.E. — Mechanical Engineering</div>
-                <div class="edu-school">Dr. S. &amp; S. S. Ghandhy Government Engineering College, Surat</div>
-                <div class="edu-meta">Jul 2017 – Jun 2020 · CGPA 8.52 / 10 (80.2%)</div>
-              </div>
-            </div>
+        <!-- Education & All 5 Certifications -->
+        <div class="cred-split">
+          <div class="panel-box">
+            <h3 class="display" style="font-size:1.25rem;font-weight:700;margin-bottom:18px;">Education</h3>
+            <div id="edu-list" style="display:flex;flex-direction:column;gap:18px;"></div>
           </div>
-
-          <div class="panel-card reveal">
-            <h3 class="panel-title">Certifications (5)</h3>
-
-            <div class="cert-featured">
-              <div class="cert-featured-left">
-                <span class="cert-monogram">MS</span>
-                <div>
-                  <div class="cert-name" style="font-size:14.5px;">Azure Databricks (DP-3011)</div>
-                  <div class="cert-issuer">Microsoft · Flagship Cloud Data Credential</div>
-                </div>
-              </div>
-              <span class="badge badge-accent">Featured</span>
-            </div>
-
-            <div class="cert-grid-sub">
-              <div class="cert-item">
-                <span class="cert-monogram">AA</span>
-                <div>
-                  <div class="cert-name">Essentials Automation</div>
-                  <div class="cert-issuer">Automation Anywhere</div>
-                </div>
-              </div>
-              <div class="cert-item">
-                <span class="cert-monogram">ED</span>
-                <div>
-                  <div class="cert-name">Exploratory Data Analysis</div>
-                  <div class="cert-issuer">Coursera</div>
-                </div>
-              </div>
-              <div class="cert-item">
-                <span class="cert-monogram">PY</span>
-                <div>
-                  <div class="cert-name">Get Started with Python</div>
-                  <div class="cert-issuer">Coursera</div>
-                </div>
-              </div>
-              <div class="cert-item">
-                <span class="cert-monogram">SQL</span>
-                <div>
-                  <div class="cert-name">Introduction to SQL</div>
-                  <div class="cert-issuer">Simplilearn</div>
-                </div>
-              </div>
-            </div>
+          <div class="panel-box">
+            <h3 class="display" style="font-size:1.25rem;font-weight:700;margin-bottom:18px;">Certifications (5)</h3>
+            <div id="certs-wrap"></div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- =========================================================
-         05 // CONTACT
-         ========================================================= -->
-    <section id="contact" class="section">
-      <div class="container section-container-rel">
-        <span class="section-ghost-num" data-parallax-num aria-hidden="true">05</span>
-        <div class="contact-card reveal">
+        <!-- Interactive Thermal-Contour Studio Portrait + Direct Contact -->
+        <div class="portrait-contact-grid">
+          <div class="portrait-frame" id="portrait-gl-wrap" data-cursor="THERMAL">
+            <img src="./assets/pavan-portrait.jpg" alt="Studio portrait of Pavan Jangid" />
+            <div class="portrait-caption">
+              <span>PJ // ISOLATED STUDIO</span>
+              <span style="color:var(--accent);">HOVER TO REVEAL</span>
+            </div>
+          </div>
+
           <div>
-            <div class="eyebrow">05 // Contact</div>
-            <h2 class="contact-title">Let’s build your next <em>production</em> ML or AI system.</h2>
-            <div class="contact-details">
+            <div class="eyebrow">Open to Impactful Roles</div>
+            <h2 class="act-title" style="font-size:clamp(2rem,3.6vw,3rem);">Let’s build your next <em>production</em> ML or AI system.</h2>
+            <p class="act-copy" style="max-width:52ch;">
+              Based in Ahmedabad, Gujarat, India. Available for Data Science, Machine Learning Engineering, Databricks Lakehouse, and Applied AI opportunities.
+            </p>
+            <div class="mono" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12.5px;color:var(--ink-2);">
               <span>Pavan5.jan@gmail.com</span>
               <span>+91-9106940780</span>
-              <span>Ahmedabad, Gujarat, India</span>
+              <span>Ahmedabad, IN</span>
             </div>
-          </div>
-
-          <div class="contact-actions">
-            <button type="button" class="btn btn-primary" data-copy-email>Copy Email</button>
-            <a href="mailto:Pavan5.jan@gmail.com" class="btn btn-secondary">Email Directly</a>
-            <a href="#contact" class="btn btn-ghost" data-config-link="linkedin">LinkedIn ↗</a>
-            <a href="#contact" class="btn btn-ghost" data-config-link="github">GitHub ↗</a>
-            <button type="button" class="btn btn-ghost" data-print-summary>Print Summary</button>
+            <div class="cta-row" style="margin-top:24px;">
+              <button type="button" class="btn btn-primary" data-copy-email>Copy Email</button>
+              <a href="./assets/Pavan_Jangid_Resume.pdf" download class="btn btn-secondary">Download Resume PDF ↓</a>
+              <a href="https://www.linkedin.com/in/pavan-jangid-big-data-analyst" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
+              <a href="https://github.com/Pavan-jangid-here" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
+              <button type="button" class="btn btn-ghost" data-print>Print Summary</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
-  </main>
+  </div>
 
+  <!-- =========================================================
+       EXECUTIVE MODE (Instant Scannable + Light Blueprint Toggle)
+       ========================================================= -->
+  <section id="exec-view" class="exec-view" aria-label="Executive Resume Summary">
+    <div class="exec-toolbar">
+      <div class="mono" style="font-size:11px;letter-spacing:0.1em;color:var(--accent);">EXECUTIVE OVERVIEW · PRINT-READY</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button id="exec-theme-toggle" class="pill-btn" type="button">Blueprint Light Mode</button>
+        <a href="./assets/Pavan_Jangid_Resume.pdf" download class="pill-btn accent">Resume PDF ↓</a>
+        <button class="pill-btn" type="button" data-print>Print / Save PDF</button>
+      </div>
+    </div>
+    <div id="exec-content" class="exec-grid"></div>
+  </section>
+
+  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 Pavan Jangid · Built with zero runtime frameworks</span>
-      <a href="#overview" id="back-to-top" class="hero-meta-link">Back to top ↑</a>
+    <div class="footer-inner">
+      <span>© 2026 Pavan Jangid · Vite · Three.js · GLSL · GSAP · Lenis</span>
+      <a href="#act-1" data-scroll-to="act-1" style="color:var(--ink-2);">Replay Ignition ↑</a>
     </div>
   </footer>
 
-  <!-- =========================================================
-       CASE-STUDY SLIDE-OVER DRAWER
-       ========================================================= -->
+  <!-- Case-Study Slide-Over Drawer -->
   <div id="project-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
     <div id="drawer-backdrop" class="drawer-backdrop"></div>
     <div id="drawer-panel" class="drawer-panel">
       <div class="drawer-head">
         <div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span id="drawer-index" class="font-mono" style="font-size:11px;color:var(--ink-3);">SYSTEM 01</span>
-            <span id="drawer-category" class="badge badge-accent">CATEGORY</span>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span id="drawer-index" class="mono" style="font-size:11px;color:var(--ink-3);">SYSTEM 01</span>
+            <span id="drawer-badge" class="badge badge-accent">CAT</span>
           </div>
-          <h3 id="drawer-title" class="drawer-title">Project Title</h3>
-          <p id="drawer-subtitle" style="font-size:13.5px;color:var(--ink-2);margin-top:4px;"></p>
+          <h3 id="drawer-title" class="display" style="font-size:1.55rem;font-weight:700;margin-top:8px;">Title</h3>
+          <p id="drawer-sub" style="font-size:13.5px;color:var(--ink-2);margin-top:3px;"></p>
         </div>
-        <button type="button" id="drawer-close" class="btn btn-ghost btn-sm" aria-label="Close case study drawer">ESC ✕</button>
+        <button type="button" id="drawer-close" class="btn btn-ghost btn-sm" aria-label="Close drawer">ESC ✕</button>
       </div>
-
       <div class="drawer-body">
-        <section>
-          <div class="drawer-section-label">01 // Problem Statement</div>
-          <p id="drawer-problem" style="font-size:14px;color:var(--ink-2);line-height:1.62;"></p>
-        </section>
-
-        <section>
-          <div class="drawer-section-label">02 // Architecture Diagram</div>
-          <div id="drawer-diagram" class="drawer-diagram-wrap"></div>
-        </section>
-
-        <section>
-          <div class="drawer-section-label">03 // Implementation Steps</div>
-          <ol id="drawer-arch" class="drawer-arch-list"></ol>
-        </section>
-
-        <section>
-          <div class="drawer-section-label">04 // Outcomes &amp; Impact</div>
+        <div><div class="drawer-lbl">01 // Problem</div><p id="drawer-problem" style="font-size:14px;color:var(--ink-2);"></p></div>
+        <div><div class="drawer-lbl">02 // Architecture Flow</div><div id="drawer-diagram" class="drawer-diagram"></div></div>
+        <div><div class="drawer-lbl">03 // Implementation</div><ol id="drawer-steps" class="clean-bullets" style="margin-top:0;"></ol></div>
+        <div>
+          <div class="drawer-lbl">04 // Outcomes &amp; Impact</div>
           <div id="drawer-impact" class="drawer-impact"></div>
-          <p id="drawer-note" class="drawer-note"></p>
-        </section>
-
-        <section>
-          <div class="drawer-section-label">Tech Stack</div>
-          <div id="drawer-stack" class="role-tags" style="margin-top:0;"></div>
-        </section>
+          <p id="drawer-note" class="mono" style="font-size:10.5px;color:var(--ink-3);margin-top:8px;"></p>
+        </div>
+        <div><div class="drawer-lbl">Stack</div><div id="drawer-stack" class="tags" style="margin-top:0;"></div></div>
       </div>
-
       <div class="drawer-foot">
         <button type="button" id="drawer-prev" class="btn btn-ghost btn-sm">← Previous</button>
         <button type="button" id="drawer-next" class="btn btn-secondary btn-sm">Next System →</button>
@@ -1159,94 +370,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       60-SECOND EXECUTIVE BRIEF MODAL
-       ========================================================= -->
-  <div id="brief-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="brief-title" aria-hidden="true">
-    <div id="brief-backdrop" class="modal-backdrop"></div>
-    <div class="modal-panel">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:16px;">
-        <div>
-          <div class="eyebrow" style="margin-bottom:6px;">60-Second Executive Brief</div>
-          <h3 id="brief-title" class="font-display" style="font-size:1.55rem;font-weight:700;letter-spacing:-0.025em;">Pavan Jangid</h3>
-          <p style="font-size:13.5px;color:var(--ink-2);margin-top:2px;">Data Scientist · Machine Learning Engineer · Applied AI</p>
-        </div>
-        <button type="button" id="brief-close" class="btn btn-ghost btn-sm" aria-label="Close executive brief">ESC ✕</button>
-      </div>
-
-      <div class="modal-kpis">
-        <div class="modal-kpi">
-          <div class="modal-kpi-val">4+ yrs</div>
-          <div class="modal-kpi-label">Industrial &amp; AI Exp.</div>
-        </div>
-        <div class="modal-kpi">
-          <div class="modal-kpi-val" style="color:var(--signal);">R² &gt; 0.90</div>
-          <div class="modal-kpi-label">RMSE &lt; 2°C Temp ML</div>
-        </div>
-        <div class="modal-kpi">
-          <div class="modal-kpi-val" style="color:var(--accent);">~20 users</div>
-          <div class="modal-kpi-label">Ops Reporting Platform</div>
-        </div>
-        <div class="modal-kpi">
-          <div class="modal-kpi-val">DP-3011</div>
-          <div class="modal-kpi-label">Azure Databricks Cert</div>
-        </div>
-      </div>
-
-      <div>
-        <div class="drawer-section-label">Career Trajectory</div>
-        <div class="brief-timeline">
-          <div class="brief-row">
-            <span class="brief-date">Jun 2025 – Present</span>
-            <span><strong>Data Scientist, Analytics CoE · Adani Power Ltd.</strong> — Operational ML, Azure Databricks, Delta Lake, MLflow, GitLab CI/CD, IEX/MERIT/NPP reporting platform.</span>
-          </div>
-          <div class="brief-row">
-            <span class="brief-date">Jan 2025 – May 2025</span>
-            <span><strong>Data Science Intern · Adani Skills &amp; Education</strong> — Data validation workflows, placement EDA, WhatsApp chatbot automation, interactive dashboards.</span>
-          </div>
-          <div class="brief-row">
-            <span class="brief-date">Apr 2024 – Jul 2024</span>
-            <span><strong>Data Analyst · River Edge Analytics Pvt. Ltd.</strong> — Python automation utilities, Node.js integrations, OCR + LLM prompt engineering, Excel macros.</span>
-          </div>
-          <div class="brief-row">
-            <span class="brief-date">Jan 2021 – Jun 2023</span>
-            <span><strong>Asst. Manager, Mechanical Maintenance · Adani Power Ltd.</strong> — SAP PM labeling, Python/NLP logistic-regression work-order triage, failure-pattern analysis.</span>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="drawer-section-label">Core Production Stack</div>
-        <div class="role-tags" style="margin-top:0;">
-          <span class="tag">Python</span>
-          <span class="tag">SQL</span>
-          <span class="tag">Azure Databricks</span>
-          <span class="tag">Delta Lake</span>
-          <span class="tag">MLflow</span>
-          <span class="tag">scikit-learn</span>
-          <span class="tag">TensorFlow / Keras</span>
-          <span class="tag">LangChain / LangGraph</span>
-          <span class="tag">RAG</span>
-          <span class="tag">GitLab CI/CD</span>
-          <span class="tag">Databricks Apps</span>
-          <span class="tag">Streamlit</span>
-        </div>
-      </div>
-
-      <div style="display:flex;flex-wrap:wrap;gap:9px;padding-top:16px;border-top:1px solid var(--rule);justify-content:space-between;align-items:center;">
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" class="btn btn-primary btn-sm" data-copy-email>Copy Pavan5.jan@gmail.com</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-print-summary>Print / Save PDF</button>
-        </div>
-        <button type="button" id="brief-jump-projects" class="btn btn-secondary btn-sm">View Selected Systems →</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast -->
-  <div id="toast" class="toast" role="status" aria-live="polite">
-    <span class="pulse-dot" style="width:6px;height:6px;animation:none;" aria-hidden="true"></span>
-    <span id="toast-text">Copied to clipboard.</span>
-  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

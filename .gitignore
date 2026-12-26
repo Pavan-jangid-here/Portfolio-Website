@@ -1,1 +1,7 @@
-From Thermal Power to Neural Power — Pavan Jangid.html
+node_modules
+dist
+.vercel
+.env
+.env.*
+pavan-source.jpg
+*.log

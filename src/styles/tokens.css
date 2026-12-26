@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Design Tokens — Obsidian Cinematic World & Light Blueprint Executive Mode
+   ========================================================================== */
+
+:root {
+  --bg: #07080A;
+  --bg-elev: rgba(13, 15, 19, 0.84);
+  --bg-card: rgba(16, 19, 24, 0.72);
+  --bg-card-solid: #111419;
+  --bg-inset: rgba(9, 11, 14, 0.78);
+  --header-bg: rgba(7, 8, 10, 0.72);
+
+  --ink: #F3EFE8;
+  --ink-2: #C2BCB2;
+  --ink-3: #8F8A81;
+
+  --rule: rgba(243, 239, 232, 0.11);
+  --rule-strong: rgba(243, 239, 232, 0.24);
+
+  --accent: #E88A3C;
+  --accent-ink: #140D06;
+  --accent-soft: rgba(232, 138, 60, 0.13);
+  --accent-border: rgba(232, 138, 60, 0.40);
+
+  --signal: #34D399;
+  --signal-soft: rgba(52, 211, 153, 0.12);
+  --signal-border: rgba(52, 211, 153, 0.36);
+
+  --cobalt: #7BA6F7;
+  --cobalt-soft: rgba(123, 166, 247, 0.12);
+  --cobalt-border: rgba(123, 166, 247, 0.34);
+
+  --alert: #EF6461;
+  --alert-soft: rgba(239, 100, 97, 0.13);
+  --alert-border: rgba(239, 100, 97, 0.40);
+
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Crisp Light Swiss Blueprint Theme inside Executive Mode */
+body.exec-mode[data-exec-theme="light"] {
+  --bg: #F4F1EA;
+  --bg-elev: #EBE7DE;
+  --bg-card: #FAF8F3;
+  --bg-card-solid: #FAF8F3;
+  --bg-inset: #EFECE4;
+  --header-bg: rgba(244, 241, 234, 0.92);
+
+  --ink: #121417;
+  --ink-2: #383B41;
+  --ink-3: #5E626A;
+
+  --rule: rgba(18, 20, 23, 0.12);
+  --rule-strong: rgba(18, 20, 23, 0.24);
+
+  --accent: #C2591A;
+  --accent-ink: #FFF9F4;
+  --accent-soft: rgba(194, 89, 26, 0.10);
+  --accent-border: rgba(194, 89, 26, 0.35);
+
+  --signal: #0D7A58;
+  --signal-soft: rgba(13, 122, 88, 0.09);
+  --signal-border: rgba(13, 122, 88, 0.32);
+
+  --cobalt: #1D4ED8;
+  --cobalt-soft: rgba(29, 78, 216, 0.08);
+  --cobalt-border: rgba(29, 78, 216, 0.28);
+
+  --alert: #C0322E;
+  --alert-soft: rgba(192, 50, 46, 0.09);
+  --alert-border: rgba(192, 50, 46, 0.34);
+}
